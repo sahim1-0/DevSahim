@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevSahim Market — Boutiques</title>
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    .market-page {
+      width: 100%;
+      max-width: 920px;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .market-header {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 1.6rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .market-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn-market-blue {
+      background: var(--electric-blue);
+      color: #fff;
+      text-decoration: none;
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    .btn-market-red {
+      background: var(--neon-red);
+      color: #fff;
+      text-decoration: none;
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .shops-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .shop-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 15px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .shop-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--electric-blue);
+    }
+
+    .shop-card.featured-card {
+      border-color: rgba(255, 30, 86, 0.55);
+      box-shadow: 0 8px 24px -12px var(--neon-red-glow);
+    }
+
+    .shop-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .plan-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.22rem 0.55rem;
+      border-radius: 6px;
+      background: rgba(0, 123, 255, 0.14);
+      color: var(--electric-blue);
+      border: 1px solid rgba(0, 123, 255, 0.35);
+    }
+
+    .featured-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.22rem 0.55rem;
+      border-radius: 6px;
+      background: rgba(255, 30, 86, 0.15);
+      color: var(--neon-red);
+      border: 1px solid rgba(255, 30, 86, 0.4);
+    }
+
+    .shop-card h3 {
+      font-size: 1.12rem;
+    }
+
+    .shop-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .visit-link {
+      margin-top: auto;
+      padding-top: 0.5rem;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--electric-blue);
+    }
+
+    .featured-card .visit-link {
+      color: var(--neon-red);
+    }
+
+    .empty-state {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="market-page">
+    <header class="market-header">
+      <div>
+        <div class="brand-badge" style="margin-bottom: 0.4rem;">ÉCOSYSTÈME DEVSAHIM</div>
+        <h1>DevSahim <span>Market</span></h1>
+        <p class="brand-tagline">Découvrez les boutiques et accédez directement à leurs catalogues.</p>
+      </div>
+
+      <nav class="market-nav" aria-label="Navigation Market">
+        <a href="../index.html" class="admin-discrete">&larr; Portail mère</a>
+        <a href="../auth.html" class="btn-market-blue">Connexion / Inscription</a>
+        <a href="vendeur.html" class="btn-market-red">Créer ma boutique</a>
+      </nav>
+    </header>
+
+    <!-- Boutiques en vedette -->
+    <section aria-labelledby="featured-heading">
+      <h2 id="featured-heading" class="section-title">
+        <span>Boutiques en vedette</span>
+      </h2>
+      <div id="featured-shops-grid" class="shops-grid"></div>
+    </section>
+
+    <!-- Toutes les boutiques actives -->
+    <section aria-labelledby="all-shops-heading">
+      <h2 id="all-shops-heading" class="section-title">
+        <span>Toutes les boutiques</span>
+      </h2>
+      <div id="all-shops-grid" class="shops-grid"></div>
+    </section>
+  </main>
+
+  <script type="module" src="index.js"></script>
+</body>
+</html>

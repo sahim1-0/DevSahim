@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevSahim Market — Boutique</title>
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    .shop-page {
+      width: 100%;
+      max-width: 860px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .shop-banner {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .product-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .product-price {
+      color: var(--neon-red);
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .order-btn {
+      margin-top: auto;
+      background: var(--electric-blue);
+      color: #fff;
+      text-decoration: none;
+      text-align: center;
+      padding: 0.6rem 0.85rem;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="shop-page">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <a href="../index.html" class="admin-discrete">&larr; Portail DevSahim</a>
+      <a href="vendeur.html" class="admin-discrete">Espace Vendeur</a>
+    </div>
+
+    <section id="shop-banner" class="shop-banner">
+      <div class="brand-badge">BOUTIQUE DEVSAHIM MARKET</div>
+      <h1 id="shop-title">Chargement de la boutique...</h1>
+      <p id="shop-desc" style="color: var(--text-muted);"></p>
+      <div id="shop-badge-area"></div>
+    </section>
+
+    <section>
+      <h2 style="margin-bottom: 1rem;">Produits disponibles</h2>
+      <div id="products-grid" class="products-grid"></div>
+    </section>
+    <!-- Formulaire de demande de commande -->
+    <section id="order-section" class="shop-banner hidden" style="margin-top: 0.5rem;">
+      <h2>Passer une commande</h2>
+      <p id="order-selected-product" style="color: var(--electric-blue); font-weight: 600;"></p>
+
+      <form id="order-form" style="display: flex; flex-direction: column; gap: 0.85rem; margin-top: 0.5rem;">
+        <div style="display: flex; flex-direction: column; gap: 0.3rem;">
+          <label for="buyer-name" style="font-size: 0.85rem; color: var(--text-muted);">Votre nom complet</label>
+          <input id="buyer-name" type="text" required placeholder="Ex. : Ama Mensah"
+            style="background: var(--bg-deep-black); border: 1px solid var(--border-subtle); color: var(--text-main); padding: 0.7rem 0.85rem; border-radius: 10px;" />
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 0.3rem;">
+          <label for="buyer-phone" style="font-size: 0.85rem; color: var(--text-muted);">Votre numéro WhatsApp / téléphone</label>
+          <input id="buyer-phone" type="tel" required placeholder="Ex. : 90000000"
+            style="background: var(--bg-deep-black); border: 1px solid var(--border-subtle); color: var(--text-main); padding: 0.7rem 0.85rem; border-radius: 10px;" />
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 0.3rem;">
+          <label for="order-qty" style="font-size: 0.85rem; color: var(--text-muted);">Quantité</label>
+          <input id="order-qty" type="number" min="1" value="1" required
+            style="background: var(--bg-deep-black); border: 1px solid var(--border-subtle); color: var(--text-main); padding: 0.7rem 0.85rem; border-radius: 10px;" />
+        </div>
+
+        <div id="order-summary" style="font-size: 0.9rem; color: var(--text-muted);"></div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;">
+          <button type="submit" class="order-btn" style="border: none; cursor: pointer; padding: 0.75rem 1.1rem;">
+            Confirmer et ouvrir WhatsApp
+          </button>
+          <button type="button" id="cancel-order-btn"
+            style="background: transparent; border: 1px solid var(--border-subtle); color: var(--text-muted); padding: 0.7rem 1rem; border-radius: 9px; cursor: pointer;">
+            Annuler
+          </button>
+        </div>
+      </form>
+
+      <p id="order-feedback" style="font-size: 0.88rem; margin-top: 0.35rem;"></p>
+    </section>
+  </main>
+
+  <script type="module" src="boutique.js"></script>
+</body>
+</html>

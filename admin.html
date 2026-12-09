@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevSahim — Espace Administrateur</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .admin-container {
+      width: 100%;
+      max-width: 780px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .admin-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 1rem;
+    }
+
+    .badge-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .notif-counter {
+      background: rgba(255, 30, 86, 0.16);
+      color: var(--neon-red);
+      border: 1px solid rgba(255, 30, 86, 0.45);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .form-box {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      max-width: 420px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .field label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .field input {
+      background: var(--bg-deep-black);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      padding: 0.75rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+
+    .field input:focus {
+      outline: none;
+      border-color: var(--electric-blue);
+    }
+
+    .btn {
+      background: var(--electric-blue);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 0.7rem 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+    }
+
+    .btn-read {
+      background: rgba(0, 123, 255, 0.15);
+      color: var(--electric-blue);
+      border: 1px solid rgba(0, 123, 255, 0.35);
+      padding: 0.4rem 0.75rem;
+      font-size: 0.8rem;
+    }
+
+    .live-banner {
+      display: none;
+      background: rgba(255, 30, 86, 0.14);
+      border: 1px solid var(--neon-red);
+      color: var(--text-main);
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+    }
+
+    .live-banner.visible {
+      display: block;
+    }
+
+    .notif-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .notif-item {
+      background: var(--bg-deep-black);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--electric-blue);
+      border-radius: 12px;
+      padding: 0.95rem 1.1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .notif-item.unread {
+      border-left-color: var(--neon-red);
+      background: rgba(255, 30, 86, 0.05);
+    }
+
+    .notif-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .notif-msg {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .notif-date {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.35rem;
+    }
+
+    .status-msg {
+      font-size: 0.88rem;
+      color: var(--neon-red);
+      min-height: 1.2rem;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <section class="admin-container">
+    <div class="admin-top">
+      <div>
+        <div class="brand-badge" style="margin-bottom: 0.4rem;">ADMINISTRATION</div>
+        <h1>Dev<span>Sahim</span> Admin</h1>
+      </div>
+      <div class="badge-group">
+        <span id="notif-counter" class="notif-counter hidden">0 non lue(s)</span>
+        <button id="logout-btn" class="btn btn-secondary hidden" type="button">Déconnexion</button>
+        <a href="index.html" class="admin-discrete">&larr; Portail</a>
+      </div>
+    </div>
+
+    <!-- Formulaire de connexion -->
+    <div id="login-section" class="form-box">
+      <h2>Connexion administrateur</h2>
+      <form id="login-form" class="form-box">
+        <div class="field">
+          <label for="email">Adresse e-mail</label>
+          <input id="email" type="email" required autocomplete="email" />
+        </div>
+        <div class="field">
+          <label for="password">Mot de passe</label>
+          <input id="password" type="password" required autocomplete="current-password" />
+        </div>
+        <button class="btn" type="submit">Se connecter</button>
+      </form>
+      <button type="button" id="admin-forgot-btn" class="admin-discrete" style="background: none; border: none; cursor: pointer; text-align: left; padding: 0.2rem 0;">
+          Mot de passe oublié ?
+        </button>
+        <p id="admin-reset-msg" class="status-msg"></p>
+      <p id="login-error" class="status-msg"></p>
+    </div>
+
+    <!-- Tableau de bord notifications -->
+    <div id="dashboard-section" class="hidden">
+      <div id="live-banner" class="live-banner" role="status" aria-live="polite"></div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; margin: 1rem 0;">
+        <h2>Notifications d'inscription</h2>
+        <button id="mark-all-btn" class="btn btn-secondary" type="button">Tout marquer comme lu</button>
+      </div>
+      <div style="margin-top: 2rem; border-top: 1px solid var(--border-subtle); padding-top: 1.5rem;">
+     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem;">
+       <h2>Commandes & Commissions</h2>
+       <span id="commission-total-badge" class="counter-badge">0 FCFA</span>
+     </div>
+     <ul id="orders-list" class="notif-list"></ul>
+   </div>
+
+      <ul id="notif-list" class="notif-list"></ul>
+    </div>
+
+    <div style="margin-top: 2rem; border-top: 1px solid var(--border-subtle); padding-top: 1.5rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem;">
+          <h2>Boutiques DevSahim Market</h2>
+          <button id="refresh-shops-btn" class="btn btn-secondary" type="button">Actualiser</button>
+        </div>
+
+        <ul id="shops-list" class="notif-list"></ul>
+      </div>
+  </section>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

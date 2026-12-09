@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevSahim Market — Espace Vendeur</title>
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    .seller-box {
+      width: 100%;
+      max-width: 680px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .field label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .field input,
+    .field textarea {
+      background: var(--bg-deep-black);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      padding: 0.72rem 0.85rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--electric-blue);
+    }
+
+    .btn-primary {
+      background: var(--neon-red);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 0.78rem 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .btn-blue {
+      background: var(--electric-blue);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 0.65rem 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.88rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .link-card {
+      background: var(--bg-deep-black);
+      border: 1px solid rgba(0, 123, 255, 0.45);
+      border-radius: 14px;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .shop-url-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 0.65rem 0.8rem;
+      font-family: monospace;
+      font-size: 0.88rem;
+      color: var(--electric-blue);
+      word-break: break-all;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .msg-error {
+      color: var(--neon-red);
+      font-size: 0.86rem;
+    }
+
+    .msg-success {
+      color: var(--electric-blue);
+      font-size: 0.86rem;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <section class="seller-box">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+      <div>
+        <div class="brand-badge" style="margin-bottom: 0.35rem;">DEVSAHIM MARKET</div>
+        <h1>Espace <span>Vendeur</span></h1>
+      </div>
+      <a href="../index.html" class="admin-discrete">&larr; Portail DevSahim</a>
+    </div>
+
+    <p id="auth-notice" class="msg-error hidden">
+      Vous devez être connecté pour créer ou gérer votre boutique. <a href="../auth.html" style="color: var(--electric-blue);">Se connecter</a>
+    </p>
+
+    <!-- Formulaire création boutique -->
+    <form id="create-shop-form" class="form-grid hidden">
+      <div class="field">
+        <label for="shop-name">Nom de la boutique</label>
+        <input id="shop-name" type="text" required placeholder="Ex. : Électro Lomé 228" />
+      </div>
+      <div class="field">
+        <label for="shop-whatsapp">Numéro WhatsApp (avec indicatif ou format local)</label>
+        <input id="shop-whatsapp" type="tel" required placeholder="Ex. : 22890000000" />
+      </div>
+      <div class="field">
+        <label for="shop-desc">Description courte</label>
+        <textarea id="shop-desc" rows="3" placeholder="Ce que vend votre boutique, zone de livraison..."></textarea>
+      </div>
+      <button class="btn-primary" type="submit">Créer ma boutique et générer mon lien</button>
+    </form>
+
+    <!-- Carte boutique existante + lien partageable -->
+    <div id="shop-panel" class="link-card hidden">
+      <div>
+        <div class="module-status active" style="margin-bottom: 0.5rem;">Boutique active</div>
+        <h2 id="shop-display-name"></h2>
+        <p id="shop-display-desc" style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.3rem;"></p>
+      </div>
+      <!-- Gestion des produits de la boutique -->
+    <div id="products-manager" class="hidden" style="margin-top: 1.5rem; border-top: 1px solid var(--border-subtle); padding-top: 1.25rem;">
+      <h2 style="margin-bottom: 0.85rem;">Ajouter un produit</h2>
+
+      <form id="add-product-form" class="form-grid">
+        <div class="field">
+          <label for="prod-title">Nom du produit</label>
+          <input id="prod-title" type="text" required placeholder="Ex. : Chargeur rapide 65W" />
+        </div>
+
+        <div class="field">
+          <label for="prod-price">Prix (en FCFA)</label>
+          <input id="prod-price" type="number" min="100" step="50" required placeholder="Ex. : 7500" />
+        </div>
+
+        <div class="field">
+          <label for="prod-image">Photo du produit (JPG, PNG, WebP — max 7 Mo)</label>
+          <input id="prod-image" type="file" accept="image/jpeg,image/png,image/webp" />
+        </div>
+
+        <div class="field">
+          <label for="prod-desc">Description</label>
+          <textarea id="prod-desc" rows="2" placeholder="État, garantie, détails utiles..."></textarea>
+        </div>
+
+        <button class="btn-blue" type="submit">Publier le produit</button>
+      </form>
+
+      <h3 style="margin: 1.5rem 0 0.75rem;">Mes produits publiés</h3>
+      <ul id="seller-products-list" style="list-style: none; display: flex; flex-direction: column; gap: 0.65rem;"></ul>
+    </div>
+
+      <div>
+        <label style="font-size: 0.82rem; color: var(--text-muted); display: block; margin-bottom: 0.35rem;">
+          Lien direct de votre boutique :
+        </label>
+        <div id="shop-link-text" class="shop-url-box"></div>
+      </div>
+
+      <div class="actions-row">
+        <button id="copy-link-btn" class="btn-blue" type="button">Copier le lien</button>
+        <a id="whatsapp-share-btn" class="btn-primary" href="#" target="_blank" rel="noopener noreferrer">
+          Partager sur WhatsApp
+        </a>
+        <a id="open-shop-btn" class="btn-blue" href="#">Voir la boutique</a>
+      </div>
+    </div>
+
+    <p id="seller-error" class="msg-error"></p>
+    <p id="seller-success" class="msg-success"></p>
+  </section>
+
+  <script type="module" src="vendeur.js"></script>
+</body>
+</html>
